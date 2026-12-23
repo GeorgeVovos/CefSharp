@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
   <metadata minClientVersion="5.0.0">
-    <id>CefSharp.Common.NETCore</id>
+    <id>BTL.CefSharp.Common.NETCore</id>
     <version>$version$</version>
     <authors>The CefSharp Authors</authors>
     <owners>The CefSharp Authors</owners>
@@ -15,14 +15,14 @@
     <copyright>Copyright © The CefSharp Authors</copyright>
     <dependencies>
 	  <group targetFramework="net6.0">
-		<dependency id="chromiumembeddedframework.runtime" version="[$RedistVersion$]" include="Runtime,Native,Build,BuildTransitive" />
+		<dependency id="BTL.chromiumembeddedframework.runtime" version="[$RedistVersion$]" include="Runtime,Native,Build,BuildTransitive" />
 	  </group>
     </dependencies>
   </metadata>
   <files>
 	<file src="README.md" target="" />
 	<file src="..\..\LICENSE" target="LICENSE" />
-	<file src="CefSharp.Common.NETCore.targets" target="buildTransitive\" />
+	<file src="BTL.CefSharp.Common.NETCore.targets" target="buildTransitive\" />
 	
 	<file src="..\..\CefSharp\bin.netcore\Release\net6.0\ref\CefSharp.dll" target="ref\net6.0"/>
 	<file src="..\..\CefSharp.Core\bin.netcore\Release\net6.0\ref\CefSharp.Core.dll" target="ref\net6.0"/>

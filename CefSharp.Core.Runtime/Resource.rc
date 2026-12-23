@@ -19,7 +19,7 @@ BEGIN
         BEGIN
             VALUE "FileDescription", "CefSharp.Core"
             VALUE "FileVersion", "158.0.70"
-            VALUE "LegalCopyright", "Copyright © 2023 The CefSharp Authors"
+            VALUE "LegalCopyright", "Copyright © 2026 The CefSharp Authors"
             VALUE "ProductName", "CefSharp"
             VALUE "ProductVersion", "158.0.70"
         END

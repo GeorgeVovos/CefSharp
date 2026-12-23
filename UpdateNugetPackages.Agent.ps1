@@ -1,4 +1,4 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 # Non-interactive, cross-platform CEF upgrade script for coding agents.
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
@@ -82,7 +82,7 @@ $configFiles = @(
     'CefSharp.BrowserSubprocess.Core/packages.CefSharp.BrowserSubprocess.Core.netcore.config'
 )
 foreach ($file in $configFiles) {
-    Set-RegexUpdate $file '(<package\b(?=[^>]*\bid="cef\.sdk")[^>]*\bversion=")[^"]+("[\s\S]*?/?>)' ('${1}' + $CefVersion + '${2}')
+    Set-RegexUpdate $file '(<package\b(?=[^>]*\bid="BTL\.cef\.sdk")[^>]*\bversion=")[^"]+("[\s\S]*?/?>)' ('${1}' + $CefVersion + '${2}')
 }
 
 $projectFiles = @(
@@ -92,7 +92,7 @@ $projectFiles = @(
     'CefSharp.BrowserSubprocess.Core/CefSharp.BrowserSubprocess.Core.netcore.vcxproj'
 )
 foreach ($file in $projectFiles) {
-    Set-RegexUpdate $file '(packages\\cef\.sdk\.)[^"\\]+' ('${1}' + $CefVersion) 2
+    Set-RegexUpdate $file '(packages\\BTL\.cef\.sdk\.)[^"\\]+' ('${1}' + $CefVersion) 2
     Remove-EnsureNuGetBuildImportsTarget $file
 }
 
@@ -111,7 +111,7 @@ $csprojFiles = @(
     'CefSharp.Wpf.HwndHost.Example/CefSharp.Wpf.HwndHost.Example.csproj'
 )
 foreach ($file in $csprojFiles) {
-    Set-RegexUpdate $file '(<PackageReference\b(?=[^>]*\bInclude="chromiumembeddedframework\.runtime")[^>]*\bVersion=")[^"]+("[^>]*/?>)' ('${1}' + $CefVersion + '${2}')
+    Set-RegexUpdate $file '(<PackageReference\b(?=[^>]*\bInclude="BTL\.chromiumembeddedframework\.runtime")[^>]*\bVersion=")[^"]+("[^>]*/?>)' ('${1}' + $CefVersion + '${2}')
 }
 
 # Match the version defaults previously updated by UpdateNugetPackages.ps1.
@@ -143,8 +143,8 @@ foreach ($file in @(
 }
 
 foreach ($file in @(
-    'NuGet/CefSharp.Common.app.config.x64.transform',
-    'NuGet/CefSharp.Common.app.config.x86.transform'
+    'NuGet/BTL.CefSharp.Common.app.config.x64.transform',
+    'NuGet/BTL.CefSharp.Common.app.config.x86.transform'
 )) {
     Set-RegexUpdate $file '(codeBase version=")[^"]+(")' ('${1}' + $assemblyFileVersion + '${2}')
 }
@@ -162,9 +162,9 @@ Set-RegexUpdate 'CefSharp.shfbproj' '(<HeaderText>Version )[^<]*(</HeaderText>)'
 Set-RegexUpdate 'appveyor.yml' '(?m)(^version:\s*)[^\r\n]*-CI\{build\}' ('${1}' + $assemblyVersion + '-CI{build}')
 
 # These package versions are embedded in the targets file in both attributes
-# (Version and VersionOverride); update them from the new cef.sdk version.
-Set-RegexUpdate 'NuGet/PackageReference/CefSharp.Common.NETCore.targets' '(" Version=")[^"]*(")' ('${1}' + $CefVersion + '${2}')
-Set-RegexUpdate 'NuGet/PackageReference/CefSharp.Common.NETCore.targets' '(" VersionOverride=")[^"]*(")' ('${1}' + $CefVersion + '${2}')
+# (Version and VersionOverride); update them from the new BTL.cef.sdk version.
+Set-RegexUpdate 'NuGet/PackageReference/BTL.CefSharp.Common.NETCore.targets' '(" Version=")[^"]*(")' ('${1}' + $CefVersion + '${2}')
+Set-RegexUpdate 'NuGet/PackageReference/BTL.CefSharp.Common.NETCore.targets' '(" VersionOverride=")[^"]*(")' ('${1}' + $CefVersion + '${2}')
 
 # Validate every changed XML/MSBuild file before writing anything.
 foreach ($path in $Updates.Keys) {
